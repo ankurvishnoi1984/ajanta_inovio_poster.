@@ -228,9 +228,57 @@ const BATCH_SIZE = 100;
 
 //   setLoading(false);
 // };
+// const handleDownloadAllPdfs = async () => {
+//   setLoading(true);
+//    setBatchStatus("");
+
+//   if (!filteredDoctors.length) {
+//     toast.error("No doctors found!");
+//     setLoading(false);
+//     return;
+//   }
+
+//   const toastId = toast.loading("Generating Zip...");
+//     const totalBatches = Math.ceil(filteredDoctors.length / BATCH_SIZE);
+
+//   try {
+//     // Loop through batches
+//     for (let i = 0; i < filteredDoctors.length; i += BATCH_SIZE) {
+//       const currentBatch = Math.floor(i / BATCH_SIZE) + 1;
+//       setBatchStatus(`Downloading batch ${currentBatch} of ${totalBatches}...`);
+
+//       const batch = filteredDoctors.slice(i, i + BATCH_SIZE);
+//       const zip = new JSZip();
+
+//       for (const doctor of batch) {
+//         const { fileName, blob } = await generatePosterPdf(doctor);
+//         if (blob) {
+//           // Create folder per employee (EmployeeName_Empid)
+//           const folderName = `${doctor.EmployeeName.replace(/\s+/g, "_")}_${doctor.fk_emp_id}`;
+//           zip.folder(folderName).file(fileName, blob);
+//         }
+//       }
+
+//       // Create one ZIP per batch
+//       const zipBlob = await zip.generateAsync({ type: "blob" });
+//       saveAs(zipBlob, `Doctor_Posters_${i + 1}_to_${i + batch.length}.zip`);
+//     }
+
+//     setBatchStatus(`✅ All ${totalBatches} batches downloaded successfully.`);
+//     toast.success("All PDFs downloaded in batches!", { id: toastId });
+//   } catch (err) {
+//     console.error(err);
+//     setBatchStatus("❌ Something went wrong while generating PDFs.");
+//     toast.error("Something went wrong while generating PDFs.", { id: toastId });
+//   }
+
+//   setLoading(false);
+// };
+
+
 const handleDownloadAllPdfs = async () => {
   setLoading(true);
-   setBatchStatus("");
+  setBatchStatus("");
 
   if (!filteredDoctors.length) {
     toast.error("No doctors found!");
@@ -239,13 +287,16 @@ const handleDownloadAllPdfs = async () => {
   }
 
   const toastId = toast.loading("Generating Zip...");
-    const totalBatches = Math.ceil(filteredDoctors.length / BATCH_SIZE);
+  const totalDoctors = filteredDoctors.length;
+  const totalBatches = Math.ceil(totalDoctors / BATCH_SIZE);
 
   try {
-    // Loop through batches
-    for (let i = 0; i < filteredDoctors.length; i += BATCH_SIZE) {
-      const currentBatch = Math.floor(i / BATCH_SIZE) + 1;
-      setBatchStatus(`Downloading batch ${currentBatch} of ${totalBatches}...`);
+    for (let i = 0; i < totalDoctors; i += BATCH_SIZE) {
+      const start = i + 1;
+      const end = Math.min(i + BATCH_SIZE, totalDoctors);
+      
+      // ✅ Show progress like "Downloading batch 100 of 500..."
+      setBatchStatus(`Downloading posters ${end} of ${totalDoctors}...`);
 
       const batch = filteredDoctors.slice(i, i + BATCH_SIZE);
       const zip = new JSZip();
@@ -253,18 +304,16 @@ const handleDownloadAllPdfs = async () => {
       for (const doctor of batch) {
         const { fileName, blob } = await generatePosterPdf(doctor);
         if (blob) {
-          // Create folder per employee (EmployeeName_Empid)
           const folderName = `${doctor.EmployeeName.replace(/\s+/g, "_")}_${doctor.fk_emp_id}`;
           zip.folder(folderName).file(fileName, blob);
         }
       }
 
-      // Create one ZIP per batch
       const zipBlob = await zip.generateAsync({ type: "blob" });
-      saveAs(zipBlob, `Doctor_Posters_${i + 1}_to_${i + batch.length}.zip`);
+      saveAs(zipBlob, `Doctor_Posters_${start}_to_${end}.zip`);
     }
 
-    setBatchStatus(`✅ All ${totalBatches} batches downloaded successfully.`);
+   setBatchStatus(`✅ All ${totalDoctors} posters downloaded successfully.`);
     toast.success("All PDFs downloaded in batches!", { id: toastId });
   } catch (err) {
     console.error(err);
@@ -274,7 +323,6 @@ const handleDownloadAllPdfs = async () => {
 
   setLoading(false);
 };
-
   if (!show) return null;
 
   return (
