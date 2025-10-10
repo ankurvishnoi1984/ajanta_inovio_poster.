@@ -1,0 +1,85 @@
+.HeadingC {
+  color: #fff;
+}
+.logoMain {
+  width: 90%;
+  background-color: #fff;
+  border-radius: 0.4em;
+}
+
+.logoNav{
+  width: 25%;
+  background-color: #fff;
+  border-radius: .4em;
+  padding: 2px;
+  display: none;
+}
+.main-sidebar {
+    background-image: linear-gradient(to bottom, #222962, #65c1c0) !important;
+}
+.theadc {
+  background-color: #222962;
+  color: #fff;
+}
+.wrapper {
+  background-image: linear-gradient(to bottom, #dcebed, #fff1f1);
+  background-color: #c4e0f7;
+  position: relative;
+}
+.act button {
+  width: 20%;
+  float: right;
+  margin: 5px;
+}
+.content-wrapper {
+  background-color: #ef13ff00 !important;
+}
+.icon-container {
+  width: 30px;
+  height: 30px;
+  background-color: #94dbf5;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon-container i {
+  color: #222962;
+}
+
+#upload-input {
+  position: absolute;
+  /* top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; */
+  opacity: 0;
+  cursor: pointer;
+}
+.AddDocMain {
+  background-color: #fff;
+  color: #222962;
+  width: 80%;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  margin: auto;
+  /* box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
+}
+.hnavitem{
+  display: block;
+}
+@media screen and (max-width: 767px) {
+  .logoNav{
+   /* margin: auto; */
+    display: block;
+  }
+  .screen{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,170 @@
+/* Poster 1 styling */
+.text-center {
+  position: relative;
+}
+
+.poster-image1 {
+  width: 300px;
+  height: 400px;
+  position: relative;
+  z-index: 1;
+
+  background-repeat: no-repeat;
+  background-size: 300px 100%;
+}
+.profile-image1 {
+     margin-top: 26px;
+    margin-left: 150px;
+}
+.profile-poster1 {
+  vertical-align: middle;
+ width: 7.4em;
+    height: 6.7em;
+  border-radius: 50%;
+}
+.namediv1 {
+  position: absolute;
+ top: 104%;
+    left: 40%;
+    font-size: 11px;
+  font-family: "Arial";
+  font-weight: 600;
+  color: #000;
+  width: 200px;
+  text-align: center;
+
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.citydiv1 {
+  position: absolute;
+  top: 85%;
+  left: 120%;
+  font-size: 10px;
+  font-family: "Arial";
+  font-weight: bold;
+  color: white;
+  width: 200px;
+  text-align: left;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.specilitydiv1 {
+  position: absolute;
+  top: 60%;
+  left: 120%;
+  font-size: 10px;
+  font-family: "Arial";
+  /* font-weight: bold; */
+  color: #2c3c56;
+  width: 200px;
+  text-align: left;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.hospitaldiv1 {
+  position: absolute;
+ top: 116%;
+    left: 40%;
+    font-size: 9px;
+  font-family: "Arial";
+  /* font-weight: bold; */
+  color: #000;
+  width: 200px;
+  text-align: center;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+
+.select-container {
+  display: flex;
+  align-items: flex-start; /* Adjust alignment as needed */
+  gap: 20px; /* Adds spacing between the two divs */
+  width: 100%; /* Optionally, set a width for the container */
+  padding: 10px;
+}
+
+.poster-image2 {
+  width: 300px;
+  height: 400px;
+  position: relative;
+  z-index: 1;
+
+  /* background-size: contain; */
+  background-repeat: no-repeat;
+  background-size: 300px 100%;
+}
+.profile-image2 {
+  margin-top: 270px;
+  margin-left: -5px;
+}
+.profile-poster2 {
+  vertical-align: middle;
+  width: 4.5em;
+  height: 4.5em;
+  border-radius: 50%;
+}
+.namediv2 {
+  position: absolute;
+  top: 84%;
+  left: 117%;
+  font-size: 10px;
+  font-family: "Arial";
+  font-weight: bold;
+  /* color: white; */
+  width: 200px;
+  text-align: left;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.citydiv2 {
+  position: absolute;
+  top: 93%;
+  left: 117%;
+  font-size: 10px;
+  font-family: "Arial";
+  /* font-weight: bold; */
+  /* color: white; */
+  width: 200px;
+  text-align: left;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.specilitydiv2 {
+  position: absolute;
+  top: 88.5%;
+  left: 117%;
+  font-size: 10px;
+  font-family: "Arial";
+  /* font-weight: bold; */
+  /* color: white; */
+  width: 200px;
+  text-align: left;
+  /* line-height: 0.9; */
+  /* border: 1px solid blue; */
+}
+.lang-select {
+  min-width: 160px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='%236c757d' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.3 6l4.2 4.2L11.7 6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 14px 14px;
+  padding: 5px;
+  border: 2px solid #a1251f;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.lang-select:hover {
+  border-color: #e53e36;
+}
+
+.lang-select:focus {
+  border-color: #e53e36;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+.languagetxt {
+  color: #e53e36;
+}
