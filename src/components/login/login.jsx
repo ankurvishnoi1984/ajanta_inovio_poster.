@@ -13,24 +13,49 @@ function Login() {
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    //console.log(empId, password);
-    try {
-      let response = await axios.post(`${BASEURL}/login`, { empCode, password });
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   try {
+  //     let response = await axios.post(`${BASEURL}/login`, { empCode, password });
 
       
-      //handelId(response.data.empID);
-      sessionStorage.setItem("isLoggedIn", "true");
-      sessionStorage.setItem("userId", response.data.empID);
+  
+  //     sessionStorage.setItem("isLoggedIn", "true");
+  //     sessionStorage.setItem("userId", response.data.empID);
      
-        navigate("/dashboard");
+  //       navigate("/dashboard");
    
-    } catch (error) {
-      console.log(error)
-      setError("Invalid Credential");
+  //   } catch (error) {
+  //     console.log(error)
+  //     setError("Invalid Credential");
+  //   }
+  // };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await axios.post(`${BASEURL}/login`, { empCode, password });
+
+    // Check if role exists in response
+    const userRole = response.data.role;
+
+    // 🚫 Block users with role 0
+    if (userRole === 0) {
+      setError("Access denied. You are not authorized to log in.");
+      return;
     }
-  };
+
+    // ✅ Continue login for allowed roles
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("userId", response.data.empID);
+    navigate("/dashboard");
+
+  } catch (error) {
+    console.error(error);
+    setError("Invalid Credential");
+  }
+};
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
