@@ -13,12 +13,13 @@
   background-size: 300px 100%;
 }
 .profile-image1 {
-     margin-top: 26px;
+       margin-top: 27px;
     margin-left: 150px;
+
 }
 .profile-poster1 {
   vertical-align: middle;
- width: 7.4em;
+    width: 7.7em;
     height: 6.7em;
   border-radius: 50%;
 }

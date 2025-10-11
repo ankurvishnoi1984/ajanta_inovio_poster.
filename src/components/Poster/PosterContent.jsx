@@ -37,17 +37,19 @@ const PosterContent = () => {
     const profileHospitalClone = posterClone.querySelector(".hospitaldiv1");
 
     // Modify the clone
-    profileImageClone.style.width = "705px";
-    profileImageClone.style.height = "705px";
+    profileImageClone.style.width = "1195px";
+    profileImageClone.style.height = "1195px";
     profileImageClone.style.position = "absolute";
-    profileImageClone.style.top = "7.7%";
-    profileImageClone.style.right = "8.5%";
+    profileImageClone.style.top = "8%";
+    profileImageClone.style.right = "7.3%";
+    //    profileImageClone.style.top = "90.7%";
+    // profileImageClone.style.right = "11%";
     profileImageClone.style.borderRadius = "50%";
 
     profilenameClone.style.top = "33%";
     profilenameClone.style.position = "absolute";
-    profilenameClone.style.left = "50%";
-    profilenameClone.style.fontSize = "60px";
+    profilenameClone.style.left = "59%";
+    profilenameClone.style.fontSize = "90px";
     profilenameClone.style.fontFamily = "Montserrat, sans-serif";
     profilenameClone.style.textAlign = "center";
     profilenameClone.style.width = "1000px";
@@ -57,8 +59,8 @@ const PosterContent = () => {
 
     profileHospitalClone.style.position = "absolute";
     profileHospitalClone.style.top = "35.3%";
-    profileHospitalClone.style.left = "50%";
-    profileHospitalClone.style.fontSize = "60px";
+    profileHospitalClone.style.left = "59%";
+    profileHospitalClone.style.fontSize = "85px";
     profileHospitalClone.style.fontFamily = "Montserrat, sans-serif";
     profileHospitalClone.style.textAlign = "center";
     profileHospitalClone.style.width = "1000px";
@@ -89,8 +91,8 @@ const PosterContent = () => {
 
         // Draw the profile image onto the canvas
         // ctx.drawImage(profileImage, parseFloat(profileImageClone.style.left), parseFloat(profileImageClone.style.top), parseFloat(profileImageClone.style.width), parseFloat(profileImageClone.style.height));
-        const x = parseFloat(1125);
-        const y = parseFloat(232);
+        const x = parseFloat(1860);
+        const y = parseFloat(410);
         const width = parseFloat(profileImageClone.style.width);
         const height = parseFloat(profileImageClone.style.height);
         const radius = width / 2;
@@ -105,8 +107,8 @@ const PosterContent = () => {
         ctx.restore();
         // Draw the poster content on top of the background image
         const dataUrl = await domtoimage.toPng(posterClone, {
-          width: 2000,
-          height: 3000,
+          width: 3298,
+          height: 5096,
         });
 
         // Get the Image data from the poster content
@@ -125,14 +127,14 @@ const PosterContent = () => {
     
           if (type === "pdf") {
             const randomNumber = Math.floor(Math.random() * 100) + 1;
-            const pdf = new jsPDF("p", "mm", "a4"); // portrait, mm units, A4 page
+            const pdf = new jsPDF("p", "mm", "a3"); // portrait, mm units, A3 page
 
             const pageWidth = pdf.internal.pageSize.getWidth();
             const pageHeight = pdf.internal.pageSize.getHeight();
 
             // Your image dimensions
-            const imgWidth = 2002;
-            const imgHeight = 3002;
+            const imgWidth = 3298;
+            const imgHeight = 5096;
 
             // Calculate ratio
             const ratio = Math.min(

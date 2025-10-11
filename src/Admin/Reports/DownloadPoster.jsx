@@ -85,82 +85,82 @@ const [batchStatus, setBatchStatus] = useState("");
   useEffect(() => {
     handleFilterChange();
   }, [filterType, startDate, endDate]);
-   const generatePosterPdf = (doctor) => {
-  return new Promise((resolve) => {
-    const bgImg = new Image();
-    bgImg.src = "/images/poster.jpg";
-    bgImg.crossOrigin = "anonymous";
+//    const generatePosterPdf = (doctor) => {
+//   return new Promise((resolve) => {
+//     const bgImg = new Image();
+//     bgImg.src = "/images/poster.jpg";
+//     bgImg.crossOrigin = "anonymous";
 
-    bgImg.onload = () => {
-      // Scale down to reduce memory
-      const scale = 0.5;
-      const canvas = document.createElement("canvas");
-      canvas.width = bgImg.width * scale;
-      canvas.height = bgImg.height * scale;
-      const ctx = canvas.getContext("2d");
-      ctx.scale(scale, scale);
-      ctx.drawImage(bgImg, 0, 0);
+//     bgImg.onload = () => {
+ 
+//       const scale = 0.5;
+//       const canvas = document.createElement("canvas");
+//       canvas.width = bgImg.width * scale;
+//       canvas.height = bgImg.height * scale;
+//       const ctx = canvas.getContext("2d");
+//       ctx.scale(scale, scale);
+//       ctx.drawImage(bgImg, 0, 0);
 
-      const profileImg = new Image();
-      profileImg.src = `${BASEURL}/uploads/${doctor.imgurl}`;
-      profileImg.crossOrigin = "anonymous";
+//       const profileImg = new Image();
+//       profileImg.src = `${BASEURL}/uploads/${doctor.imgurl}`;
+//       profileImg.crossOrigin = "anonymous";
 
-      profileImg.onload = () => {
-        const circleX = 1478;
-        const circleY = 581;
-        const circleRadius = 350;
+//       profileImg.onload = () => {
+//         const circleX = 1578;
+//         const circleY = 681;
+//         const circleRadius = 550;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(circleX, circleY, circleRadius, 0, Math.PI * 2, true);
-        ctx.closePath();
-        ctx.clip();
+//         ctx.save();
+//         ctx.beginPath();
+//         ctx.arc(circleX, circleY, circleRadius, 0, Math.PI * 2, true);
+//         ctx.closePath();
+//         ctx.clip();
 
-        const imgSize = circleRadius * 2.1;
-        const offsetX = circleX - imgSize / 2;
-        const offsetY = circleY - imgSize / 2 + 10;
+//         const imgSize = circleRadius * 2.1;
+//         const offsetX = circleX - imgSize / 2;
+//         const offsetY = circleY - imgSize / 2 + 10;
 
-        ctx.drawImage(profileImg, offsetX, offsetY, imgSize, imgSize);
-        ctx.restore();
+//         ctx.drawImage(profileImg, offsetX, offsetY, imgSize, imgSize);
+//         ctx.restore();
 
-        // Doctor name
-        ctx.font = "bold 66px Arial";
-        ctx.fillStyle = "#000000";
-        ctx.textAlign = "center";
-        ctx.fillText(doctor.name, circleX, circleY + circleRadius + 110);
+  
+//         ctx.font = "bold 66px Arial";
+//         ctx.fillStyle = "#000000";
+//         ctx.textAlign = "center";
+//         ctx.fillText(doctor.name, circleX, circleY + circleRadius + 110);
 
-        // City
-        ctx.font = "60px Arial";
-        ctx.fillText(doctor.city, circleX, circleY + circleRadius + 176);
+  
+//         ctx.font = "60px Arial";
+//         ctx.fillText(doctor.city, circleX, circleY + circleRadius + 176);
 
-        // Convert to Blob (memory efficient)
-      canvas.toBlob((blob) => {
-  const reader = new FileReader();
-  reader.onloadend = () => {
-    const imageData = reader.result; // base64 string
-    const pdf = new jsPDF("p", "mm", "a4");
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    const ratio = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
-    pdf.addImage(imageData, "PNG", 0, 0, canvas.width * ratio, canvas.height * ratio);
+    
+//       canvas.toBlob((blob) => {
+//   const reader = new FileReader();
+//   reader.onloadend = () => {
+//     const imageData = reader.result; 
+//     const pdf = new jsPDF("p", "mm", "a3");
+//     const pageWidth = pdf.internal.pageSize.getWidth();
+//     const pageHeight = pdf.internal.pageSize.getHeight();
+//     const ratio = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
+//     pdf.addImage(imageData, "PNG", 0, 0, canvas.width * ratio, canvas.height * ratio);
 
-    const pdfBlob = pdf.output("blob");
-    // const fileName = `${doctor.name.replace(/\s+/g, "_")}.pdf`;
- const fileName = `${doctor.name.replace(/\s+/g, "_")}(${doctor.city.replace(/\s+/g, "_")}).pdf`;
+//     const pdfBlob = pdf.output("blob");
+
+//  const fileName = `${doctor.name.replace(/\s+/g, "_")}(${doctor.city.replace(/\s+/g, "_")}).pdf`;
 
 
-    resolve({ fileName, blob: pdfBlob });
-  };
-  reader.readAsDataURL(blob);
-}, "image/png");
-      };
+//     resolve({ fileName, blob: pdfBlob });
+//   };
+//   reader.readAsDataURL(blob);
+// }, "image/png");
+//       };
 
-      profileImg.onerror = () => resolve(null);
-    };
+//       profileImg.onerror = () => resolve(null);
+//     };
 
-    bgImg.onerror = () => resolve(null);
-  });
-};
+//     bgImg.onerror = () => resolve(null);
+//   });
+// };
 
 
 //    const handleDownloadAllPdfs = async () => {
@@ -192,6 +192,89 @@ const [batchStatus, setBatchStatus] = useState("");
 //     setLoading(false);
 //     toast.success("All PDFs downloaded!", { id: toastId });
 //   };
+
+const generatePosterPdf = (doctor) => {
+  return new Promise((resolve) => {
+    const bgImg = new Image();
+    bgImg.src = "/images/poster.jpg";
+    bgImg.crossOrigin = "anonymous";
+
+    bgImg.onload = () => {
+      // Scale down for better performance (adjust if needed)
+      const scale = 0.3;
+      const canvas = document.createElement("canvas");
+      canvas.width = bgImg.width * scale;
+      canvas.height = bgImg.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+      ctx.drawImage(bgImg, 0, 0);
+
+      const profileImg = new Image();
+      profileImg.src = `${BASEURL}/uploads/${doctor.imgurl}`;
+      profileImg.crossOrigin = "anonymous";
+
+      profileImg.onload = () => {
+       const circleX = 2460;
+    const circleY = 1010;
+        const circleRadius = 600;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(circleX, circleY, circleRadius, 0, Math.PI * 2, true);
+        ctx.closePath();
+        ctx.clip();
+
+        const imgSize = circleRadius * 2.1;
+        const offsetX = circleX - imgSize / 2;
+        const offsetY = circleY - imgSize / 2 + 10;
+
+        ctx.drawImage(profileImg, offsetX, offsetY, imgSize, imgSize);
+        ctx.restore();
+
+        // Doctor name
+        ctx.font = "bold 90px Arial";
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        ctx.fillText(doctor.name, circleX, circleY + circleRadius + 150);
+
+        // City
+        ctx.font = "85px Arial";
+        ctx.fillText(doctor.city, circleX, circleY + circleRadius + 250);
+
+        // Convert to Blob and then to PDF
+        canvas.toBlob((blob) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const imageData = reader.result;
+            // Create A3 PDF (portrait)
+            const pdf = new jsPDF("p", "mm", "a3");
+
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+            const ratio = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
+
+            const imgWidth = canvas.width * ratio;
+            const imgHeight = canvas.height * ratio;
+            const x = (pageWidth - imgWidth) / 2;
+            const y = (pageHeight - imgHeight) / 2;
+
+            pdf.addImage(imageData, "PNG", x, y, imgWidth, imgHeight);
+
+            const pdfBlob = pdf.output("blob");
+            const fileName = `${doctor.name.replace(/\s+/g, "_")}(${doctor.city.replace(/\s+/g, "_")}).pdf`;
+
+            resolve({ fileName, blob: pdfBlob });
+          };
+          reader.readAsDataURL(blob);
+        }, "image/png");
+      };
+
+      profileImg.onerror = () => resolve(null);
+    };
+
+    bgImg.onerror = () => resolve(null);
+  });
+};
 
 const BATCH_SIZE = 100;
 
